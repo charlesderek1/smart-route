@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>API Documentation — SmartRoute & SmartScale AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--acc:#1DB87E;--acc2:#00C2FF;--navy:#0F2B4C;--code:#0D1F2D;--mint:#F4F9F6;--txt:#0D1F2D;--mut:#6B7E8F;--bd:#E2EAE6}
+body[data-p=scale]{--acc:#00A9D4;--acc2:#7B61FF;--mint:#F3F6FB;--bd:#E1E7F0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,sans-serif;color:var(--txt);background:#fff;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+code,.mono{font-family:'JetBrains Mono',monospace}
+header{position:fixed;top:0;left:0;right:0;height:60px;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:50;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:block}
+.logo small{font-weight:600;color:var(--mut);font-size:.8rem;border-left:1px solid var(--bd);padding-left:9px}
+.tabs{display:flex;background:var(--mint);border-radius:999px;padding:4px;gap:2px}
+.tabs button{border:0;background:none;padding:6px 16px;border-radius:999px;font-size:.84rem;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--acc);color:#fff}
+.hbtn{border:0;background:var(--navy);color:#fff;padding:8px 18px;border-radius:999px;font-weight:600;font-size:.85rem}
+aside{position:fixed;top:60px;bottom:0;left:0;width:260px;background:var(--mint);border-right:1px solid var(--bd);overflow:auto;padding:24px 18px}
+aside h6{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:18px 0 6px;font-weight:700}
+aside h6:first-child{margin-top:0}
+aside a{display:flex;gap:8px;align-items:center;font-size:.84rem;padding:5px 8px;border-radius:6px;color:#33495c}
+aside a:hover{background:#fff;color:var(--acc)}
+.mb{font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:600;min-width:34px;text-align:center}
+main{margin-left:260px;padding:90px 48px 80px;max-width:1000px}
+h1{font-size:2.2rem;font-weight:800;margin-bottom:10px}
+h2{font-size:1.4rem;font-weight:800;margin:56px 0 12px;padding-top:24px;border-top:1px solid var(--bd)}
+h2:first-of-type{border:0;margin-top:30px}
+h3{font-size:1rem;margin:20px 0 8px}
+p{color:#3b4f61;margin-bottom:12px;font-size:.93rem}
+.lead{font-size:1.02rem;color:var(--mut);max-width:680px}
+code.i{background:var(--mint);border:1px solid var(--bd);padding:1px 6px;border-radius:5px;font-size:.82rem}
+.base{background:var(--code);color:#cfe6dd;padding:12px 16px;border-radius:10px;font-size:.85rem;margin:12px 0;font-family:'JetBrains Mono',monospace}
+.base b{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0 16px}
+th{text-align:left;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--bd)}
+td{padding:9px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+td:first-child{font-family:'JetBrains Mono',monospace;font-size:.8rem;white-space:nowrap}
+.ty{color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:.76rem}
+.rq{color:#D9534F;font-size:.7rem;font-weight:700;margin-left:6px}
+.ep{border:1px solid var(--bd);border-radius:14px;margin:22px 0;overflow:hidden}
+.eh{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--mint);flex-wrap:wrap}
+.eh code{font-size:.88rem;font-weight:600}
+.eh span.t{margin-left:auto;font-size:.85rem;color:var(--mut);font-weight:500}
+.ebody{padding:6px 20px 20px}
+.m{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:6px;color:#fff}
+.GET{background:#1DB87E}.POST{background:#3B82F6}.PUT{background:#F59E0B}.DELETE{background:#E05252}
+.cb{position:relative;margin:10px 0}
+.cb label{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:12px 0 4px}
+pre{background:var(--code);color:#d6e4ee;padding:16px 18px;border-radius:10px;overflow:auto;font-size:.78rem;line-height:1.6;font-family:'JetBrains Mono',monospace}
+.k{color:#7dd3fc}.s{color:#86efac}.n{color:#fcd34d}
+.cp{position:absolute;top:26px;right:8px;background:rgba(255,255,255,.1);color:#cbd5e1;border:0;border-radius:6px;font-size:.7rem;padding:4px 9px}
+.note{background:var(--mint);border-left:3px solid var(--acc);padding:12px 16px;border-radius:8px;font-size:.88rem;margin:14px 0}
+@media(max-width:900px){aside{display:none}main{margin:0;padding:84px 20px 60px}.hbtn{display:none}}
+</style>
+</head>
+<body data-p="route">
+<header>
+  <a href="index.html" class="logo"><i></i>SmartRoute <small>API Docs</small></a>
+  <div class="tabs"><button id="tr" class="on" onclick="setP('route')">SmartRoute API</button><button id="ts" onclick="setP('scale')">SmartScale AI API</button></div>
+  <button class="hbtn" onclick="location.href='waitlist.html'">Get API Key</button>
+</header>
+<aside id="side"></aside>
+<main id="main"></main>
+
+<script>
+const BASE={route:'https://api.smartroute.app/v1',scale:'https://api.smartscale.ai/v1'};
+const KEY={route:'SMARTROUTE_API_KEY',scale:'SMARTSCALE_API_KEY'};
+const NAME={route:'SmartRoute',scale:'SmartScale AI'};
+const E={
+route:[
+{g:'Routes',m:'POST',u:'/routes/plan',t:'Plan a route',d:'Computes the best route between two points with compatible charging stops, based on the vehicle\'s range, plug type and current battery.',a:[['origin','string',1,'Address or "lat,lng".'],['destination','string',1,'Address or "lat,lng".'],['vehicle_id','string',1,'ID of a registered vehicle.'],['battery_pct','integer',0,'Current charge, 0–100. Default 100.'],['min_charger_kw','integer',0,'Minimum charger power in kW.'],['optimize','enum',0,'<code class="i">fastest</code> (default) or <code class="i">cheapest</code>.']],b:{origin:'New York, NY',destination:'Boston, MA',vehicle_id:'veh_8f2k1',battery_pct:72,min_charger_kw:150,optimize:'fastest'},r:{id:'rt_41ab9',distance_km:346,duration_min:228,charging_stops:[{charger_id:'chg_92xk',name:'Supercharger – Milford',arrival_battery_pct:21,charge_to_pct:80,charge_min:24,price_per_kwh:0.42}],arrival_battery_pct:38}},
+{g:'Routes',m:'GET',u:'/routes/{route_id}',t:'Retrieve a route',d:'Returns a previously planned route, including waypoints, stops and ETAs.',a:[['route_id','string',1,'Path parameter. ID returned by Plan a route.']],r:{id:'rt_41ab9',status:'active',eta:'2026-12-10T16:42:00Z',stops_remaining:1}},
+{g:'Routes',m:'POST',u:'/routes/{route_id}/reroute',t:'Re-route mid-trip',d:'Recalculates the remaining route from the driver\'s live position, e.g. when a charger goes offline.',a:[['current_location','object',1,'<code class="i">{lat, lng}</code>'],['battery_pct','integer',1,'Current charge, 0–100.']],b:{current_location:{lat:41.22,lng:-73.05},battery_pct:34},r:{id:'rt_41ab9',rerouted:true,reason:'charger_unavailable',charging_stops:[{charger_id:'chg_77qa',name:'EVgo – Fairfield'}]}},
+{g:'Chargers',m:'GET',u:'/chargers',x:'?lat=40.71&lng=-74.0&radius_km=25&plug_type=ccs&min_kw=100',t:'Search chargers',d:'Finds charging stations near a point, filtered by connector type, power and live status.',a:[['lat, lng','number',1,'Search centre.'],['radius_km','integer',0,'Default 10, max 100.'],['plug_type','enum',0,'<code class="i">ccs</code> <code class="i">chademo</code> <code class="i">type2</code> <code class="i">tesla</code>'],['min_kw','integer',0,'Minimum power.'],['status','enum',0,'<code class="i">available</code> <code class="i">busy</code> <code class="i">offline</code>']],r:{data:[{id:'chg_92xk',name:'Supercharger – Milford',max_kw:250,plugs:['tesla','ccs'],status:'available',distance_km:3.4}],has_more:false}},
+{g:'Chargers',m:'GET',u:'/chargers/{charger_id}/availability',t:'Live availability',d:'Real-time status for every connector at a station, refreshed every 60 seconds.',a:[['charger_id','string',1,'Path parameter.']],r:{charger_id:'chg_92xk',updated_at:'2026-12-10T14:03:11Z',connectors:[{id:'c1',type:'ccs',status:'available'},{id:'c2',type:'ccs',status:'busy',est_free_min:9}]}},
+{g:'Vehicles',m:'GET',u:'/vehicles/models',t:'List supported models',d:'Returns the 120+ EV models SmartRoute supports, with their connector types and rated range.',a:[['make','string',0,'Filter by manufacturer.']],x:'?make=hyundai',r:{data:[{model_id:'hyundai_ioniq6',name:'Hyundai Ioniq 6',plugs:['ccs'],range_km:614}]}},
+{g:'Vehicles',m:'POST',u:'/vehicles',t:'Register a vehicle',d:'Creates a vehicle you can reference when planning routes.',a:[['model_id','string',1,'From List supported models.'],['nickname','string',0,'Display name.'],['battery_kwh','number',0,'Override usable capacity.']],b:{model_id:'hyundai_ioniq6',nickname:'Family car'},r:{id:'veh_8f2k1',model_id:'hyundai_ioniq6',nickname:'Family car'}},
+{g:'Fleet',m:'POST',u:'/fleet/routes',t:'Plan fleet routes',d:'Plans routes for several vehicles at once and staggers charging stops to avoid charger conflicts. Fleet plan only.',a:[['trips','array',1,'Each item: <code class="i">vehicle_id, origin, destination, depart_at</code>.'],['avoid_conflicts','boolean',0,'Default true.']],b:{trips:[{vehicle_id:'veh_01',origin:'Austin, TX',destination:'Dallas, TX',depart_at:'2026-12-11T08:00:00Z'}]},r:{batch_id:'fb_7712',routes:[{trip:0,route_id:'rt_90cd1',conflicts_resolved:1}]}},
+{g:'Webhooks',m:'POST',u:'/webhooks',t:'Create a webhook',d:'Subscribes an HTTPS endpoint to events such as <code class="i">route.completed</code>, <code class="i">charger.status_changed</code> and <code class="i">route.rerouted</code>.',a:[['url','string',1,'HTTPS endpoint.'],['events','array',1,'Event names.']],b:{url:'https://example.com/hooks/sr',events:['charger.status_changed']},r:{id:'wh_204',secret:'whsec_••••••••',events:['charger.status_changed']}}
+],
+scale:[
+{g:'Demand',m:'GET',u:'/demand/heatmap',x:'?bbox=-74.3,40.5,-73.7,40.9&resolution=h3_8&period=30d',t:'Demand heatmap',d:'Aggregated, anonymised charging demand by hex cell, built from SmartRoute session data. Includes an uncovered-demand score for areas with no chargers.',a:[['bbox','string',1,'<code class="i">west,south,east,north</code>'],['resolution','enum',0,'<code class="i">h3_7</code> <code class="i">h3_8</code> <code class="i">h3_9</code>'],['period','enum',0,'<code class="i">7d</code> <code class="i">30d</code> <code class="i">90d</code>']],r:{cells:[{h3:'882a100d45fffff',sessions:1840,avg_wait_min:11.4,uncovered_demand_score:0.87}]}},
+{g:'Demand',m:'GET',u:'/demand/forecast',x:'?site_id=site_55&horizon=48h',t:'Demand forecast',d:'Predicted utilisation per hour for a site, including expected peak windows.',a:[['site_id','string',1,'Your site ID.'],['horizon','enum',0,'<code class="i">24h</code> <code class="i">48h</code> <code class="i">7d</code>']],r:{site_id:'site_55',peaks:[{start:'2026-12-11T17:00:00Z',end:'2026-12-11T20:00:00Z',utilisation:0.94}]}},
+{g:'Sites',m:'POST',u:'/sites/recommendations',t:'Recommend new sites',d:'Ranks candidate locations for new chargers with projected ROI, payback period and footfall score.',a:[['region','object',1,'<code class="i">{bbox}</code> or <code class="i">{city}</code>.'],['charger_type','enum',0,'<code class="i">ac</code> <code class="i">dc_fast</code> <code class="i">ultra</code>'],['max_sites','integer',0,'Default 10.'],['budget_usd','integer',0,'Cap per-site capex.']],b:{region:{city:'Austin, TX'},charger_type:'dc_fast',max_sites:5},r:{data:[{rank:1,lat:30.267,lng:-97.743,roi_12m_pct:38,payback_months:19,footfall_score:92,confidence:0.91}]}},
+{g:'AutoScale',m:'GET',u:'/autoscale/rules/{site_id}',t:'Get AutoScale rules',d:'Returns the rules that decide when reserve chargers are activated at a site.',a:[['site_id','string',1,'Path parameter.']],r:{site_id:'site_55',enabled:true,trigger_utilisation:0.8,reserve_units:4,lead_time_min:30}},
+{g:'AutoScale',m:'PUT',u:'/autoscale/rules/{site_id}',t:'Update AutoScale rules',d:'Sets thresholds for activating reserve units ahead of predicted peaks.',a:[['enabled','boolean',0,''],['trigger_utilisation','number',0,'0–1. Activate reserves above this forecast.'],['reserve_units','integer',0,'Units available to activate.'],['lead_time_min','integer',0,'How early to activate.']],b:{enabled:true,trigger_utilisation:0.8,reserve_units:4,lead_time_min:30},r:{site_id:'site_55',updated_at:'2026-12-10T14:10:00Z'}},
+{g:'Pricing',m:'GET',u:'/pricing/recommendations/{site_id}',t:'Pricing recommendations',d:'Suggested per-kWh prices for the next 24 hours, based on demand, grid load and time of day.',a:[['site_id','string',1,'Path parameter.']],r:{currency:'USD',slots:[{hour:'17:00',price_per_kwh:0.52,reason:'peak_demand'},{hour:'02:00',price_per_kwh:0.21,reason:'off_peak'}]}},
+{g:'Pricing',m:'PUT',u:'/pricing/rules/{site_id}',t:'Set pricing rules',d:'Enables the Dynamic Pricing Engine with guardrails. Set <code class="i">mode</code> to <code class="i">auto</code> to apply prices without approval.',a:[['mode','enum',1,'<code class="i">suggest</code> or <code class="i">auto</code>'],['min_price','number',1,'Floor, per kWh.'],['max_price','number',1,'Ceiling, per kWh.']],b:{mode:'auto',min_price:0.18,max_price:0.6},r:{site_id:'site_55',mode:'auto',min_price:0.18,max_price:0.6}},
+{g:'Grid',m:'GET',u:'/grid/status/{site_id}',t:'Grid health',d:'Current local grid stress and any active load-shedding requests from the energy provider.',a:[['site_id','string',1,'Path parameter.']],r:{site_id:'site_55',stress_level:'moderate',load_kw:412,capacity_kw:600,demand_charge_risk:true}},
+{g:'Fleet',m:'POST',u:'/fleet/bookings',t:'Book fleet slots',d:'Reserves priority charging slots for fleet vehicles, with bulk billing to one account.',a:[['site_id','string',1,''],['vehicle_ids','array',1,''],['start_at','string',1,'ISO 8601.'],['duration_min','integer',1,'']],b:{site_id:'site_55',vehicle_ids:['veh_01','veh_02'],start_at:'2026-12-11T06:00:00Z',duration_min:45},r:{booking_id:'bk_3301',status:'confirmed',billing_account:'acct_fleet_9'}},
+{g:'Webhooks',m:'POST',u:'/webhooks',t:'Create a webhook',d:'Subscribe to <code class="i">autoscale.triggered</code>, <code class="i">pricing.updated</code>, <code class="i">grid.alert</code> and <code class="i">demand.peak_predicted</code>.',a:[['url','string',1,'HTTPS endpoint.'],['events','array',1,'Event names.']],b:{url:'https://example.com/hooks/ss',events:['grid.alert']},r:{id:'wh_881',secret:'whsec_••••••••'}}
+]};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const hl=s=>esc(s).replace(/("[^"]*")(\s*:)?/g,(m,a,b)=>b?`<span class="k">${a}</span>${b}`:`<span class="s">${a}</span>`).replace(/\b(-?\d+\.?\d*|true|false)\b/g,'<span class="n">$1</span>');
+function curl(p,e){const url=BASE[p]+e.u.replace(/\{(\w+)\}/g,'$1_123')+(e.x||'');let c=`curl ${e.m==='GET'?'':'-X '+e.m+' '}"${url}" \\\n  -H "Authorization: Bearer $${KEY[p]}"`;if(e.b)c+=` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(e.b,null,2)}'`;return c}
+function ep(p,e,i){const id=`${p}-${i}`;return `<div class="ep" id="${id}"><div class="eh"><span class="m ${e.m}">${e.m}</span><code>${e.u}</code><span class="t">${e.t}</span></div><div class="ebody"><p style="margin-top:14px">${e.d}</p><table><tr><th>Parameter</th><th>Type</th><th>Description</th></tr>${e.a.map(a=>`<tr><td>${a[0]}${a[2]?'<span class="rq">REQUIRED</span>':''}</td><td class="ty">${a[1]}</td><td>${a[3]||'—'}</td></tr>`).join('')}</table><div class="cb"><label>Request</label><pre>${esc(curl(p,e))}</pre><button class="cp" onclick="cp(this)">Copy</button></div><div class="cb"><label>Response · 200 OK</label><pre>${hl(JSON.stringify(e.r,null,2))}</pre></div></div></div>`}
+function cp(b){navigator.clipboard.writeText(b.previousElementSibling.innerText);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}
+function render(p){
+ document.body.dataset.p=p;tr.classList.toggle('on',p==='route');ts.classList.toggle('on',p==='scale');
+ const groups=[...new Set(E[p].map(e=>e.g))];
+ side.innerHTML=`<h6>Getting started</h6><a href="#intro">Introduction</a><a href="#auth">Authentication</a><a href="#errors">Errors</a><a href="#limits">Rate limits</a>`+groups.map(g=>`<h6>${g}</h6>`+E[p].map((e,i)=>[e,i]).filter(x=>x[0].g===g).map(([e,i])=>`<a href="#${p}-${i}"><span class="mb" style="color:${{GET:'#1DB87E',POST:'#3B82F6',PUT:'#F59E0B'}[e.m]}">${e.m}</span>${e.t}</a>`).join('')).join('')+`<h6>Events</h6><a href="#events">Webhook events</a>`;
+ const ev=p==='route'?[['route.completed','A trip finished.'],['route.rerouted','A route was recalculated.'],['charger.status_changed','A charger on an active route changed status.']]:[['demand.peak_predicted','A new peak window was forecast.'],['autoscale.triggered','Reserve units were activated.'],['pricing.updated','Dynamic pricing changed a rate.'],['grid.alert','Grid stress crossed a threshold.']];
+ main.innerHTML=`<h1>${NAME[p]} API</h1><p class="lead" id="intro">${p==='route'?'Plan EV routes with compatible charging stops, search chargers and check live availability from your own app or fleet software.':'Access demand intelligence, site recommendations, AutoScale, dynamic pricing and grid health for your charging network.'}</p><div class="base"><b>BASE URL</b> &nbsp;${BASE[p]}</div>
+ <h2 id="auth">Authentication</h2><p>Authenticate with a secret key in the <code class="i">Authorization</code> header. Keys start with <code class="i">${p==='route'?'sr_live_':'ss_live_'}</code> (production) or <code class="i">${p==='route'?'sr_test_':'ss_test_'}</code> (sandbox). Never expose keys in client-side code.</p><pre>Authorization: Bearer $${KEY[p]}</pre>${p==='scale'?'<div class="note">SmartScale endpoints use SmartRoute session data in aggregate and anonymised form. No personal driver data is returned.</div>':''}
+ <h2 id="errors">Errors</h2><p>Errors return standard HTTP codes and a JSON body: <code class="i">{"error":{"code":"invalid_param","message":"..."}}</code></p><table><tr><th>Status</th><th>Meaning</th></tr><tr><td>400</td><td>Invalid or missing parameter.</td></tr><tr><td>401</td><td>Missing or invalid API key.</td></tr><tr><td>403</td><td>Your plan doesn't include this endpoint.</td></tr><tr><td>404</td><td>Resource not found.</td></tr><tr><td>429</td><td>Rate limit exceeded.</td></tr><tr><td>5xx</td><td>Server error. Retry with backoff.</td></tr></table>
+ <h2 id="limits">Rate limits</h2><p>${p==='route'?'Free: 5 route plans/day. Pro: 600 requests/min. Fleet: custom.':'Growth: 300 requests/min. Enterprise: custom.'} Each response includes <code class="i">X-RateLimit-Remaining</code> and <code class="i">X-RateLimit-Reset</code> headers.</p>`+
+ groups.map(g=>`<h2>${g}</h2>`+E[p].map((e,i)=>[e,i]).filter(x=>x[0].g===g).map(([e,i])=>ep(p,e,i)).join('')).join('')+
+ `<h2 id="events">Webhook events</h2><p>Events are sent as signed POST requests. Verify the <code class="i">X-Signature</code> header with your webhook secret.</p><table><tr><th>Event</th><th>Description</th></tr>${ev.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table>`;
+ window.scrollTo(0,0);history.replaceState(null,'','#'+p);
+}
+function setP(p){render(p)}
+render(location.hash==='#scale'?'scale':'route');
+</script>
+</body>
+</html>
